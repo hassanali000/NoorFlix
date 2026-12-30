@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b16">
+<title>NoorFlix - اسلامی میڈیا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071b16;color:white;font-family:Arial,sans-serif}
+header{padding:22px 17px;background:#102b22;border-bottom:1px solid #b99a50}
+.logo{font-size:30px;font-weight:bold;color:#e8c36a}
+.tag{color:#ccc;font-size:13px;margin-top:5px}
+nav{display:flex;gap:9px;overflow:auto;padding:15px}
+button{border:1px solid #b99a50;background:#18392d;color:white;padding:11px 16px;border-radius:22px;white-space:nowrap}
+button.active{background:#c69c42;color:#111}
+main{padding:16px}
+h2{color:#e8c36a;font-size:19px}
+.hero{padding:24px 17px;border-radius:16px;background:linear-gradient(120deg,#174c37,#10251d);margin-bottom:22px}
+.hero h1{font-size:25px}
+.hero p{color:#ddd;line-height:1.7}
+.search{width:100%;padding:14px;border:1px solid #b99a50;border-radius:10px;background:#102b22;color:white;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#123126;border:1px solid #294b3c;border-radius:12px;padding:15px;min-height:115px}
+.card .emoji{font-size:30px}
+.card h3{font-size:15px;margin:10px 0 5px}
+.card p{font-size:12px;color:#bbb}
+select{background:#18392d;color:white;padding:10px;border:1px solid #b99a50;border-radius:8px}
+section{margin:24px 0}
+footer{text-align:center;padding:25px;color:#aaa;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">☪ NoorFlix</div>
+<div class="tag">روشنیِ ہدایت، علم کے ساتھ</div>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">ہوم</button>
+<button onclick="show('movies',this)">اسلامی ویڈیوز</button>
+<button onclick="show('books',this)">اسلامی کتابیں</button>
+<button onclick="show('kids',this)">Kids Corner</button>
+<button onclick="show('downloads',this)">My Downloads</button>
+</nav>
+
+<main>
+<div id="home">
+<div class="hero">
+<h1>خوش آمدید NoorFlix میں</h1>
+<p>اسلامی علم، تاریخ، تعلیم اور بچوں کے لیے مفید مواد ایک جگہ۔</p>
+</div>
+
+<input class="search" id="search" placeholder="🔍 ویڈیو یا کتاب تلاش کریں..." oninput="searchItems()">
+
+<section>
+<h2>ہمارے شعبے</h2>
+<div class="grid">
+<div class="card" onclick="show('movies')"><div class="emoji">🎬</div><h3>اسلامی ویڈیوز</h3><p>تاریخ اور ڈاکیومنٹریز</p></div>
+<div class="card" onclick="show('books')"><div class="emoji">📚</div><h3>اسلامی کتابیں</h3><p>آن لائن مطالعہ</p></div>
+<div class="card" onclick="show('kids')"><div class="emoji">🧒</div><h3>Kids Corner</h3><p>بچوں کے لیے تعلیم</p></div>
+<div class="card" onclick="show('downloads')"><div class="emoji">⬇️</div><h3>My Downloads</h3><p>محفوظ مواد</p></div>
+</div>
+</section>
+</div>
+
+<div id="movies" class="hidden">
+<h2>🎬 اسلامی ویڈیوز</h2>
+<p>اسلامی تاریخ، سیرت اور ڈاکیومنٹریز</p>
+<div id="movieList" class="grid">
+<div class="card"><div class="emoji">🕌</div><h3>اسلامی تاریخ</h3><p>مواد جلد شامل ہوگا</p></div>
+<div class="card"><div class="emoji">📖</div><h3>سیرت النبی ﷺ</h3><p>تعلیمی ویڈیوز</p></div>
+</div>
+</div>
+
+<div id="books" class="hidden">
+<h2>📚 اسلامی کتابیں</h2>
+<div class="grid">
+<div class="card"><div class="emoji">📗</div><h3>قرآن و حدیث</h3><p>کتابیں جلد شامل ہوں گی</p></div>
+<div class="card"><div class="emoji">📘</div><h3>اسلامی تاریخ</h3><p>آن لائن مطالعہ</p></div>
+</div>
+</div>
+
+<div id="kids" class="hidden">
+<h2>🧒 Kids Corner</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🎨</div><h3>اسلامی کارٹون</h3><p>بچوں کے لیے مفید ویڈیوز</p></div>
+<div class="card"><div class="emoji">🔤</div><h3>عربی حروف</h3><p>تعلیمی مواد</p></div>
+<div class="card"><div class="emoji">🤲</div><h3>دعائیں</h3><p>روزمرہ دعائیں</p></div>
+<div class="card"><div class="emoji">📚</div><h3>بچوں کی کہانیاں</h3><p>اخلاقی تعلیم</p></div>
+</div>
+</div>
+
+<div id="downloads" class="hidden">
+<h2>⬇️ My Downloads</h2>
+<p>آپ کا ڈاؤن لوڈ کیا ہوا مواد یہاں نظر آئے گا۔</p>
+</div>
+
+<section>
+<h2>⚙️ Video Quality</h2>
+<select>
+<option>Auto Quality</option>
+<option>360p</option>
+<option>480p</option>
+<option>720p HD</option>
+<option>1080p Full HD</option>
+<option>1440p 2K</option>
+<option>2160p 4K</option>
+</select>
+<p style="color:#aaa;font-size:12px">کوالٹی اصل ویڈیو کی دستیابی پر منحصر ہوگی۔</p>
+</section>
+</main>
+
+<footer>
+NoorFlix © 2026<br>
+علم، ہدایت اور اچھی تعلیم
+</footer>
+
+<script>
+function show(id,btn){
+['home','movies','books','kids','downloads'].forEach(x=>{
+document.getElementById(x).classList.add('hidden');
+});
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+function searchItems(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#home .card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
